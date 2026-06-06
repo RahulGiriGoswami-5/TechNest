@@ -68,6 +68,11 @@ body {
     flex-direction: column;
     overflow-x: hidden;
     background-color: var(--bg-main);
+    background-image: 
+        linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center top;
 }
 
 a {
