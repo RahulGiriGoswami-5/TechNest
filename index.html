@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNest | Premium Tech Gadgets & Accessories</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Discover premium tech gadgets and accessories at TechNest. Futuristic minimal designs, glassmorphic UI, and next-generation device controls.">
+    <meta name="keywords" content="tech gadgets, headphones, smartwatch, premium accessories, laptops, smartphones">
+
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS Design Tokens and Style Modules -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+    <!-- Infinite Horizontal announcement bar -->
+    <div class="announcement-bar">
+        <div class="announcement-track">
+            <!-- Repeated values to fill infinite scroll width -->
+            <div class="announcement-item"><span class="star">★</span> Free Shipping Worldwide</div>
+            <div class="announcement-item"><span class="star">★</span> New Collection 2026</div>
+            <div class="announcement-item"><span class="star">★</span> Secure Payments</div>
+            <div class="announcement-item"><span class="star">★</span> 24/7 Premium Support</div>
+            <div class="announcement-item"><span class="star">★</span> Free Shipping Worldwide</div>
+            <div class="announcement-item"><span class="star">★</span> New Collection 2026</div>
+            <div class="announcement-item"><span class="star">★</span> Secure Payments</div>
+            <div class="announcement-item"><span class="star">★</span> 24/7 Premium Support</div>
+        </div>
+    </div>
+
+    <!-- Floating Navigation Bar -->
+    <div class="nav-wrapper">
+        <nav class="navbar" id="navbar-anchor">
+            <a href="index.html" class="logo" id="nav-logo">
+                <div class="logo-icon">TN</div>
+                <span>TechNest</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="shop.html" class="nav-link">Shop</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-btn" id="btn-cart-badge" aria-label="View Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-badge" style="display: none;">0</span>
+                </a>
+                <div id="auth-pill-container">
+                    <!-- Loaded dynamically via js/main.js -->
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="hero-tag">New Collection 2026</span>
+                    <h1 class="hero-title">Upgrade Your <br><span>Tech Lifestyle</span></h1>
+                    <p class="hero-description">Discover premium, futuristic gadgets and accessories that combine elite
+                        performance, sleek style, and high innovation.</p>
+
+                    <div class="hero-actions">
+                        <a href="shop.html" class="btn btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+                        <a href="#featured-anchor" class="btn btn-secondary">Explore Gadgets</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="hero-stat-item">
+                            <span class="hero-stat-number">20K+</span>
+                            <span class="hero-stat-label">Happy Customers</span>
+                        </div>
+                        <div class="hero-stat-item">
+                            <span class="hero-stat-number">1K+</span>
+                            <span class="hero-stat-label">Premium Products</span>
+                        </div>
+                        <div class="hero-stat-item">
+                            <span class="hero-stat-number">99.4%</span>
+                            <span class="hero-stat-label">Satisfaction Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-showcase">
+                    <div class="hero-glow-bg"></div>
+                    <div class="hero-podium">
+                        <img src="assets/products/headphones.png" alt="Aura Sound Max Headphones" class="hero-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories container">
+            <div class="section-header">
+                <span class="section-subtitle">Categories</span>
+                <h2 class="section-title">Browse Premium Gear</h2>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-card glass-card" onclick="window.location.href='shop.html?category=Audio'">
+                    <div class="category-icon-wrapper">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <div class="category-name">Audio</div>
+                    <div class="category-count">2 Products</div>
+                </div>
+                <div class="category-card glass-card" onclick="window.location.href='shop.html?category=Smartwatches'">
+                    <div class="category-icon-wrapper">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="category-name">Smartwatches</div>
+                    <div class="category-count">1 Product</div>
+                </div>
+                <div class="category-card glass-card" onclick="window.location.href='shop.html?category=Laptops'">
+                    <div class="category-icon-wrapper">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="category-name">Laptops</div>
+                    <div class="category-count">1 Product</div>
+                </div>
+                <div class="category-card glass-card" onclick="window.location.href='shop.html?category=Smartphones'">
+                    <div class="category-icon-wrapper">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="category-name">Smartphones</div>
+                    <div class="category-count">1 Product</div>
+                </div>
+                <div class="category-card glass-card" onclick="window.location.href='shop.html?category=Keyboards'">
+                    <div class="category-icon-wrapper">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <div class="category-name">Keyboards</div>
+                    <div class="category-count">1 Product</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="products-section container" id="featured-anchor">
+            <div class="section-header">
+                <span class="section-subtitle">Curated Highlights</span>
+                <h2 class="section-title">Featured Products</h2>
+            </div>
+
+            <div class="products-grid" id="featured-products-grid">
+                <!-- Loaded dynamically via JS -->
+                <div style="text-align: center; grid-column: 1 / -1; padding: 40px; color: var(--text-muted);">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 24px; color: var(--primary);"></i>
+                    <p style="margin-top: 12px; font-weight: 600;">Connecting to dynamic catalog...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Sellers Section -->
+        <section class="products-section container">
+            <div class="section-header">
+                <span class="section-subtitle">Top Rated</span>
+                <h2 class="section-title">Best Sellers</h2>
+            </div>
+
+            <div class="products-grid" id="best-sellers-grid">
+                <!-- Loaded dynamically via JS -->
+                <div style="text-align: center; grid-column: 1 / -1; padding: 40px; color: var(--text-muted);">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 24px; color: var(--primary);"></i>
+                    <p style="margin-top: 12px; font-weight: 600;">Connecting to dynamic catalog...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose TechNest Section -->
+        <section class="features container">
+            <div class="section-header">
+                <span class="section-subtitle">Why TechNest</span>
+                <h2 class="section-title">The Ultimate Tech Destination</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <i class="fas fa-gem feature-icon"></i>
+                    <h3 class="feature-title">Premium Quality</h3>
+                    <p class="feature-desc">Every gadget is sourced from leading manufacturers and tested for maximum
+                        performance and durability.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <i class="fas fa-shipping-fast feature-icon"></i>
+                    <h3 class="feature-title">Free Worldwide Delivery</h3>
+                    <p class="feature-desc">We ship all orders over $150 worldwide for free, fully insured, with
+                        live-tracking support.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <i class="fas fa-shield-alt feature-icon"></i>
+                    <h3 class="feature-title">2-Year Secure Warranty</h3>
+                    <p class="feature-desc">Rest easy knowing your investments are protected by our direct replacement
+                        warranty program.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Signup Section -->
+        <section class="newsletter container">
+            <div class="newsletter-card glass-card">
+                <div class="newsletter-glow"></div>
+                <div class="newsletter-content">
+                    <h2 class="newsletter-title">Subscribe to the Nest</h2>
+                    <p class="newsletter-desc">Get weekly emails about early product releases, upcoming tech sales, and
+                        custom promotional codes.</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" class="glass-input" placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-primary">Join Now</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer Section -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">TN</div>
+                    <span style="color: white !important;">TechNest</span>
+                </a>
+                <p>TechNest is a premium e-commerce platform offering the world's most high-performance, minimalist tech
+                    gadgets and accessories.</p>
+            </div>
+            <div>
+                <h3 class="footer-heading">Shop</h3>
+                <ul class="footer-links">
+                    <li><a href="shop.html" class="footer-link">All Products</a></li>
+                    <li><a href="shop.html?category=Audio" class="footer-link">Audio</a></li>
+                    <li><a href="shop.html?category=Smartwatches" class="footer-link">Smartwatches</a></li>
+                    <li><a href="shop.html?category=Laptops" class="footer-link">Laptops</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-heading">Support</h3>
+                <ul class="footer-links">
+                    <li><a href="profile.html" class="footer-link">User Account</a></li>
+                    <li><a href="cart.html" class="footer-link">Shopping Cart</a></li>
+                    <li><a href="#" class="footer-link">Warranty Registry</a></li>
+                    <li><a href="#" class="footer-link">Terms & Services</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-heading">Nest Headquarters</h3>
+                <div class="footer-contact">
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>100 Cyber Ave, Silicon Valley, CA</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+1 (800) TECH-NEST</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@technest.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <span>&copy; 2026 TechNest Inc. All rights reserved. Created for premium gadgets enthusiasts.</span>
+            <div class="footer-socials">
+                <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Supabase CDN Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Coordinator Script Modules -->
+    <script type="module" src="js/main.js"></script>
+
+    <!-- Page Specific Script Modules -->
+    <script type="module">
+        import { getProducts } from './js/products.js';
+        import { addToCart } from './js/cart.js';
+        import { showToast, updateCartBadge } from './js/main.js';
+        import { isConfigured } from './js/supabase.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!isConfigured) return;
+
+            try {
+                // Fetch dynamic products list
+                const products = await getProducts();
+
+                if (products.length === 0) {
+                    const errorHtml = `
+                        <div style="text-align: center; grid-column: 1 / -1; padding: 24px; color: var(--text-muted);">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 24px; margin-bottom: 8px;"></i>
+                            <p>No products found. Please seed the database using the prompt banner below!</p>
+                        </div>
+                    `;
+                    document.getElementById('featured-products-grid').innerHTML = errorHtml;
+                    document.getElementById('best-sellers-grid').innerHTML = errorHtml;
+                    return;
+                }
+
+                // Featured: first 3 products
+                renderProducts(products.slice(0, 3), 'featured-products-grid');
+                // Best Sellers: next 3 products
+                renderProducts(products.slice(3, 6), 'best-sellers-grid');
+
+                // Bind Add to Cart listeners
+                bindCartActionButtons();
+            } catch (e) {
+                console.error("Home render failed:", e);
+            }
+        });
+
+        function renderProducts(list, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            if (list.length === 0) {
+                container.innerHTML = `<p style="text-align: center; grid-column: 1 / -1; color: var(--text-muted);">No products in this category.</p>`;
+                return;
+            }
+
+            container.innerHTML = list.map(product => {
+                const stockBadge = product.stock_quantity <= 0
+                    ? `<span class="badge badge-out product-card-badge">Out of Stock</span>`
+                    : product.stock_quantity <= 5
+                        ? `<span class="badge badge-purple product-card-badge">Low Stock</span>`
+                        : ``;
+
+                return `
+                    <div class="product-card glass-card">
+                        <div class="product-card-image-wrapper" onclick="window.location.href='product.html?id=${product.id}'" style="cursor: pointer;">
+                            ${stockBadge}
+                            <img class="product-card-image" src="${product.image_url}" alt="${product.name}">
+                        </div>
+                        <div class="product-card-details">
+                            <span class="product-card-category">${product.category}</span>
+                            <h3 class="product-card-title" onclick="window.location.href='product.html?id=${product.id}'" style="cursor: pointer;">${product.name}</h3>
+                            <div class="product-card-footer">
+                                <span class="product-card-price">$${product.price.toFixed(2)}</span>
+                                <button class="product-card-btn btn-add-cart" data-id="${product.id}" aria-label="Add ${product.name} to cart">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function bindCartActionButtons() {
+            document.querySelectorAll('.btn-add-cart').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const productId = btn.getAttribute('data-id');
+                    btn.disabled = true;
+                    btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i>`;
+
+                    try {
+                        await addToCart(productId, 1);
+                        showToast("Added to shopping cart!");
+                        await updateCartBadge();
+                    } catch (err) {
+                        showToast(err.message, true);
+                    } finally {
+                        btn.disabled = false;
+                        btn.innerHTML = `<i class="fas fa-plus"></i>`;
+                    }
+                });
+            });
+        }
+
+        // Newsletter subscription listener
+        const newsForm = document.getElementById('newsletter-form');
+        if (newsForm) {
+            newsForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast("Welcome to the Nest! Newsletter subscription confirmed.");
+                newsForm.reset();
+            });
+        }
+    </script>
+</body>
+
+</html>

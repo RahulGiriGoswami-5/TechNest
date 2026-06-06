@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNest Shop | Dynamic Gadgets Catalog</title>
+    
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Design Tokens and Style Modules -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+
+    <!-- Infinite Horizontal announcement bar -->
+    <div class="announcement-bar">
+        <div class="announcement-track">
+            <div class="announcement-item"><span class="star">★</span> Free Shipping Worldwide</div>
+            <div class="announcement-item"><span class="star">★</span> New Collection 2026</div>
+            <div class="announcement-item"><span class="star">★</span> Secure Payments</div>
+            <div class="announcement-item"><span class="star">★</span> 24/7 Premium Support</div>
+            <div class="announcement-item"><span class="star">★</span> Free Shipping Worldwide</div>
+            <div class="announcement-item"><span class="star">★</span> New Collection 2026</div>
+            <div class="announcement-item"><span class="star">★</span> Secure Payments</div>
+            <div class="announcement-item"><span class="star">★</span> 24/7 Premium Support</div>
+        </div>
+    </div>
+
+    <!-- Floating Navigation Bar -->
+    <div class="nav-wrapper">
+        <nav class="navbar" id="navbar-anchor">
+            <a href="index.html" class="logo" id="nav-logo">
+                <div class="logo-icon">TN</div>
+                <span>TechNest</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link active">Shop</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-btn" id="btn-cart-badge" aria-label="View Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-badge" style="display: none;">0</span>
+                </a>
+                <div id="auth-pill-container">
+                    <!-- Loaded dynamically via js/main.js -->
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Shop Main Content -->
+    <main class="shop-page container">
+        <div class="shop-header">
+            <span class="section-subtitle">Catalog</span>
+            <h1 class="section-title" style="text-align: left; margin: 0;">Explore Premium Products</h1>
+        </div>
+
+        <!-- Toolbar controls -->
+        <div class="shop-controls">
+            <div class="search-bar-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="catalog-search" class="glass-input search-input" placeholder="Search premium devices (e.g. Headphones)...">
+            </div>
+            
+            <div class="shop-filters-sort">
+                <div class="select-wrapper">
+                    <select id="catalog-sort" class="glass-select">
+                        <option value="newest">Newest Releases</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Alphabetical (A-Z)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="shop-layout">
+            <!-- Sidebar Filters -->
+            <aside class="filters-sidebar glass-card">
+                <div>
+                    <h3 class="filter-group-title">Categories</h3>
+                    <div class="filter-list" id="category-filter-list">
+                        <!-- Loaded dynamically via JS -->
+                        <div class="filter-item active" data-category="All">
+                            <div class="filter-checkbox"><i class="fas fa-check" style="font-size: 10px;"></i></div>
+                            <span>All Categories</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="filter-group-title">Price Range</h3>
+                    <div class="price-range-inputs">
+                        <div>
+                            <label class="glass-label" for="filter-price-min" style="font-size: 11px;">Min ($)</label>
+                            <input type="number" id="filter-price-min" class="glass-input" placeholder="0">
+                        </div>
+                        <div>
+                            <label class="glass-label" for="filter-price-max" style="font-size: 11px;">Max ($)</label>
+                            <input type="number" id="filter-price-max" class="glass-input" placeholder="2500">
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Grid Catalog View -->
+            <section class="catalog-view">
+                <div class="catalog-info" id="catalog-results-count">Showing 0 products</div>
+                
+                <div class="products-grid" id="catalog-products-grid">
+                    <!-- Dynamic rendering via JS -->
+                    <div style="text-align: center; grid-column: 1 / -1; padding: 60px; color: var(--text-muted);">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 28px; color: var(--primary);"></i>
+                        <p style="margin-top: 12px;">Querying dynamic database...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Global Footer Section -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">TN</div>
+                    <span style="color: white !important;">TechNest</span>
+                </a>
+                <p>TechNest is a premium e-commerce platform offering the world's most high-performance, minimalist tech gadgets and accessories.</p>
+            </div>
+            <div>
+                <h3 class="footer-heading">Shop</h3>
+                <ul class="footer-links">
+                    <li><a href="shop.html" class="footer-link">All Products</a></li>
+                    <li><a href="shop.html?category=Audio" class="footer-link">Audio</a></li>
+                    <li><a href="shop.html?category=Smartwatches" class="footer-link">Smartwatches</a></li>
+                    <li><a href="shop.html?category=Laptops" class="footer-link">Laptops</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-heading">Support</h3>
+                <ul class="footer-links">
+                    <li><a href="profile.html" class="footer-link">User Account</a></li>
+                    <li><a href="cart.html" class="footer-link">Shopping Cart</a></li>
+                    <li><a href="#" class="footer-link">Warranty Registry</a></li>
+                    <li><a href="#" class="footer-link">Terms & Services</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-heading">Nest Headquarters</h3>
+                <div class="footer-contact">
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>100 Cyber Ave, Silicon Valley, CA</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+1 (800) TECH-NEST</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@technest.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container footer-bottom">
+            <span>&copy; 2026 TechNest Inc. All rights reserved. Created for premium gadgets enthusiasts.</span>
+            <div class="footer-socials">
+                <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Supabase CDN Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Coordinator Script Modules -->
+    <script type="module" src="js/main.js"></script>
+    
+    <!-- Page Specific Script Modules -->
+    <script type="module">
+        import { getProducts, getCategories } from './js/products.js';
+        import { addToCart } from './js/cart.js';
+        import { showToast, updateCartBadge } from './js/main.js';
+        import { isConfigured } from './js/supabase.js';
+
+        // Query parameters state
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let minPrice = '';
+        let maxPrice = '';
+        let sortBy = 'newest';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!isConfigured) return;
+
+            // 1. Check URL parameters for initial category query
+            const urlParams = new URLSearchParams(window.location.search);
+            const catParam = urlParams.get('category');
+            if (catParam) {
+                activeCategory = catParam;
+            }
+
+            // 2. Load and build dynamic filters list
+            await loadCategoriesFilters();
+
+            // 3. Bind UI event listeners
+            initCatalogListeners();
+
+            // 4. Fetch and render initial products catalog
+            await loadCatalog();
+        });
+
+        async function loadCategoriesFilters() {
+            const categories = await getCategories();
+            const filterContainer = document.getElementById('category-filter-list');
+            if (!filterContainer) return;
+
+            filterContainer.innerHTML = categories.map(cat => {
+                const isActive = cat.toLowerCase() === activeCategory.toLowerCase();
+                return `
+                    <div class="filter-item ${isActive ? 'active' : ''}" data-category="${cat}">
+                        <div class="filter-checkbox">${isActive ? '<i class="fas fa-check" style="font-size: 10px;"></i>' : ''}</div>
+                        <span>${cat === 'All' ? 'All Categories' : cat}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Bind click handlers to newly added categories
+            filterContainer.querySelectorAll('.filter-item').forEach(item => {
+                item.addEventListener('click', async () => {
+                    filterContainer.querySelectorAll('.filter-item').forEach(i => {
+                        i.classList.remove('active');
+                        i.querySelector('.filter-checkbox').innerHTML = '';
+                    });
+                    
+                    item.classList.add('active');
+                    item.querySelector('.filter-checkbox').innerHTML = '<i class="fas fa-check" style="font-size: 10px;"></i>';
+                    
+                    activeCategory = item.getAttribute('data-category');
+                    await loadCatalog();
+                });
+            });
+        }
+
+        function initCatalogListeners() {
+            // Search Input listener with debounce
+            const searchInput = document.getElementById('catalog-search');
+            let debounceTimer;
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(async () => {
+                    searchQuery = e.target.value;
+                    await loadCatalog();
+                }, 400);
+            });
+
+            // Sort Selector listener
+            document.getElementById('catalog-sort').addEventListener('change', async (e) => {
+                sortBy = e.target.value;
+                await loadCatalog();
+            });
+
+            // Price Min/Max inputs
+            const minInput = document.getElementById('filter-price-min');
+            const maxInput = document.getElementById('filter-price-max');
+
+            const priceChangeHandler = async () => {
+                minPrice = minInput.value;
+                maxPrice = maxInput.value;
+                await loadCatalog();
+            };
+
+            minInput.addEventListener('change', priceChangeHandler);
+            maxInput.addEventListener('change', priceChangeHandler);
+        }
+
+        async function loadCatalog() {
+            const grid = document.getElementById('catalog-products-grid');
+            const resultsCount = document.getElementById('catalog-results-count');
+            if (!grid) return;
+
+            grid.innerHTML = `
+                <div style="text-align: center; grid-column: 1 / -1; padding: 40px; color: var(--text-muted);">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 24px; color: var(--primary);"></i>
+                    <p style="margin-top: 12px;">Filtering catalog...</p>
+                </div>
+            `;
+
+            try {
+                const products = await getProducts({
+                    category: activeCategory,
+                    search: searchQuery,
+                    minPrice: minPrice,
+                    maxPrice: maxPrice,
+                    sortBy: sortBy
+                });
+
+                resultsCount.textContent = `Showing ${products.length} product${products.length === 1 ? '' : 's'}`;
+
+                if (products.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-catalog" style="grid-column: 1 / -1;">
+                            <i class="fas fa-search empty-catalog-icon"></i>
+                            <h3 class="empty-catalog-title">No Devices Found</h3>
+                            <p class="empty-catalog-desc">No gadgets matched your search terms or filter constraints. Adjust your keywords or search range filters.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = products.map(product => {
+                    const stockBadge = product.stock_quantity <= 0 
+                        ? `<span class="badge badge-out product-card-badge">Out of Stock</span>`
+                        : product.stock_quantity <= 5 
+                            ? `<span class="badge badge-purple product-card-badge">Low Stock</span>`
+                            : ``;
+
+                    return `
+                        <div class="product-card glass-card">
+                            <div class="product-card-image-wrapper" onclick="window.location.href='product.html?id=${product.id}'" style="cursor: pointer;">
+                                ${stockBadge}
+                                <img class="product-card-image" src="${product.image_url}" alt="${product.name}">
+                            </div>
+                            <div class="product-card-details">
+                                <span class="product-card-category">${product.category}</span>
+                                <h3 class="product-card-title" onclick="window.location.href='product.html?id=${product.id}'" style="cursor: pointer;">${product.name}</h3>
+                                <div class="product-card-footer">
+                                    <span class="product-card-price">$${product.price.toFixed(2)}</span>
+                                    <button class="product-card-btn btn-add-cart" data-id="${product.id}" aria-label="Add ${product.name} to cart">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // Re-bind click event to newly loaded dynamic products
+                bindCartActionButtons();
+
+            } catch (error) {
+                console.error("Failed loading catalog data:", error);
+                grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #EF4444; font-weight: 600;">Failed loading catalog from server. Check configurations.</p>`;
+            }
+        }
+
+        function bindCartActionButtons() {
+            document.querySelectorAll('.btn-add-cart').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const productId = btn.getAttribute('data-id');
+                    btn.disabled = true;
+                    btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i>`;
+                    
+                    try {
+                        await addToCart(productId, 1);
+                        showToast("Added to shopping cart!");
+                        await updateCartBadge();
+                    } catch (err) {
+                        showToast(err.message, true);
+                    } finally {
+                        btn.disabled = false;
+                        btn.innerHTML = `<i class="fas fa-plus"></i>`;
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>

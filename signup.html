@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNest | Join the Nest</title>
+    
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Design Tokens and Style Modules -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <!-- Floating Navigation Bar -->
+    <div class="nav-wrapper" style="margin-top: 16px;">
+        <nav class="navbar" id="navbar-anchor">
+            <a href="index.html" class="logo" id="nav-logo">
+                <div class="logo-icon">TN</div>
+                <span>TechNest</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link">Shop</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-btn" aria-label="View Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-badge" style="display: none;">0</span>
+                </a>
+                <div id="auth-pill-container">
+                    <!-- Loaded dynamically via js/main.js -->
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Signup Card Layout -->
+    <main class="auth-page">
+        <div class="auth-ambient-glow-1"></div>
+        <div class="auth-ambient-glow-2"></div>
+
+        <section class="auth-card glass-card">
+            <div class="auth-header">
+                <h1 class="auth-title">Create Account</h1>
+                <p class="auth-subtitle">Join the premium TechNest community</p>
+            </div>
+
+            <form class="auth-form" id="signup-form">
+                <div>
+                    <label class="glass-label" for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" class="glass-input" placeholder="e.g. Alex Mercer" required autocomplete="name">
+                </div>
+                
+                <div>
+                    <label class="glass-label" for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" class="glass-input" placeholder="e.g. alex@example.com" required autocomplete="username">
+                </div>
+                
+                <div>
+                    <label class="glass-label" for="reg-password">Password</label>
+                    <input type="password" id="reg-password" class="glass-input" placeholder="Choose a strong password..." minlength="6" required autocomplete="new-password">
+                </div>
+
+                <div>
+                    <label class="glass-label" for="reg-confirm">Confirm Password</label>
+                    <input type="password" id="reg-confirm" class="glass-input" placeholder="Confirm your password..." minlength="6" required autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-action-btn" id="btn-reg-submit" style="margin-top: 10px;">
+                    Register Account
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html" class="auth-redirect-link">Sign In</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Footer Section -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">TN</div>
+                    <span style="color: white !important;">TechNest</span>
+                </a>
+                <p>TechNest is a premium e-commerce platform offering the world's most high-performance, minimalist tech gadgets and accessories.</p>
+            </div>
+            <div>
+                <h3 class="footer-heading">Shop</h3>
+                <ul class="footer-links">
+                    <li><a href="shop.html" class="footer-link">All Products</a></li>
+                    <li><a href="shop.html?category=Audio" class="footer-link">Audio</a></li>
+                    <li><a href="shop.html?category=Smartwatches" class="footer-link">Smartwatches</a></li>
+                    <li><a href="shop.html?category=Laptops" class="footer-link">Laptops</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-heading">Support</h3>
+                <ul class="footer-links">
+                    <li><a href="profile.html" class="footer-link">User Account</a></li>
+                    <li><a href="cart.html" class="footer-link">Shopping Cart</a></li>
+                    <li><a href="#" class="footer-link">Warranty Registry</a></li>
+                    <li><a href="#" class="footer-link">Terms & Services</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-heading">Nest Headquarters</h3>
+                <div class="footer-contact">
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>100 Cyber Ave, Silicon Valley, CA</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+1 (800) TECH-NEST</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@technest.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container footer-bottom">
+            <span>&copy; 2026 TechNest Inc. All rights reserved. Created for premium gadgets enthusiasts.</span>
+        </div>
+    </footer>
+
+    <!-- Supabase CDN Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Coordinator Script Modules -->
+    <script type="module" src="js/main.js"></script>
+    
+    <!-- Page Specific Script Modules -->
+    <script type="module">
+        import { signUpUser } from './js/auth.js';
+        import { showToast } from './js/main.js';
+        import { isConfigured } from './js/supabase.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!isConfigured) return;
+
+            const form = document.getElementById('signup-form');
+            const submitBtn = document.getElementById('btn-reg-submit');
+
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('reg-name').value;
+                    const email = document.getElementById('reg-email').value;
+                    const pass = document.getElementById('reg-password').value;
+                    const confirm = document.getElementById('reg-confirm').value;
+
+                    // Validate passwords match
+                    if (pass !== confirm) {
+                        showToast("Passwords do not match.", true);
+                        return;
+                    }
+
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Registering...`;
+
+                    try {
+                        await signUpUser(email, pass, name);
+                        showToast("Account registered! Please check email or login.", false);
+                        
+                        setTimeout(() => {
+                            window.location.href = 'login.html';
+                        }, 2000);
+
+                    } catch (err) {
+                        showToast(err.message, true);
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = `Register Account`;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

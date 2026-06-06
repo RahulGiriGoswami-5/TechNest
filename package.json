@@ -1,0 +1,16 @@
+{
+  "name": "tech-nest",
+  "version": "1.0.0",
+  "description": "TechNest - Premium tech gadgets and accessories e-commerce website.",
+  "scripts": {
+    "dev": "npx -y http-server . -p 3000"
+  },
+  "keywords": [
+    "ecommerce",
+    "vanilla-js",
+    "glassmorphism",
+    "supabase"
+  ],
+  "author": "TechNest Team",
+  "license": "MIT"
+}

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNest Admin | Command Center</title>
+    
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Design Tokens and Style Modules -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!-- Floating Navigation Bar -->
+    <div class="nav-wrapper" style="margin-top: 16px;">
+        <nav class="navbar" id="navbar-anchor">
+            <a href="index.html" class="logo" id="nav-logo">
+                <div class="logo-icon">TN</div>
+                <span>TechNest</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link">Shop</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-btn" aria-label="View Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-badge" style="display: none;">0</span>
+                </a>
+                <div id="auth-pill-container">
+                    <!-- Loaded dynamically via js/main.js -->
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Admin Work Desk Layout -->
+    <main class="admin-page container" id="admin-main-container">
+        <div style="text-align: center; padding: 100px 0; color: var(--text-muted);" id="admin-global-loader">
+            <i class="fas fa-spinner fa-spin" style="font-size: 32px; color: var(--primary); margin-bottom: 16px;"></i>
+            <p style="font-weight: 600;">Verifying administrative credentials...</p>
+        </div>
+
+        <div id="admin-active-desk" style="display: none;">
+            
+            <!-- Dashboard Title Row -->
+            <div class="admin-header-section">
+                <div>
+                    <span class="section-subtitle">Management</span>
+                    <h1 class="section-title" style="text-align: left; margin: 0;">Admin Command Center</h1>
+                </div>
+                <button class="btn btn-primary" id="btn-open-add-modal">
+                    <i class="fas fa-plus"></i> Add Product
+                </button>
+            </div>
+
+            <!-- Analytics Statistics Grid -->
+            <section class="admin-stats-grid">
+                <!-- Revenue Card -->
+                <div class="admin-stat-card glass-card">
+                    <div class="admin-stat-icon-wrapper">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="admin-stat-info">
+                        <span class="admin-stat-title">Total Sales</span>
+                        <span class="admin-stat-value" id="stat-revenue">$0.00</span>
+                    </div>
+                </div>
+                <!-- Orders Card -->
+                <div class="admin-stat-card glass-card">
+                    <div class="admin-stat-icon-wrapper">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                    <div class="admin-stat-info">
+                        <span class="admin-stat-title">Total Orders</span>
+                        <span class="admin-stat-value" id="stat-orders">0</span>
+                    </div>
+                </div>
+                <!-- Catalog Size Card -->
+                <div class="admin-stat-card glass-card">
+                    <div class="admin-stat-icon-wrapper">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="admin-stat-info">
+                        <span class="admin-stat-title">Catalog Items</span>
+                        <span class="admin-stat-value" id="stat-products">0</span>
+                    </div>
+                </div>
+                <!-- Low Stock Card -->
+                <div class="admin-stat-card glass-card" id="stat-card-lowstock" style="border: 1px solid rgba(255,255,255,0.4);">
+                    <div class="admin-stat-icon-wrapper" id="stat-icon-lowstock">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="admin-stat-info">
+                        <span class="admin-stat-title">Low Stock Alert</span>
+                        <span class="admin-stat-value" id="stat-lowstock">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation Tabs toggles -->
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" id="tab-btn-products">Product Catalog</button>
+                <button class="admin-tab-btn" id="tab-btn-orders">Customer Orders</button>
+            </div>
+
+            <!-- Panel 1: Product Catalog Management -->
+            <section class="admin-panel active glass-card" id="panel-products" style="padding: 24px;">
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Thumbnail</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-tbody">
+                            <!-- Injected dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Panel 2: Customer Orders Tracking Board -->
+            <section class="admin-panel glass-card" id="panel-orders" style="padding: 24px;">
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Shipping Information</th>
+                                <th>Total Bill</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-tbody">
+                            <!-- Injected dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Overlay Modal Form for Add/Edit Product -->
+    <div class="admin-modal-overlay" id="product-modal-overlay">
+        <div class="admin-modal glass-card">
+            <div class="admin-modal-header">
+                <h3 class="admin-modal-title" id="modal-title-label">Add New Product</h3>
+                <button class="admin-modal-close" id="btn-close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <form id="product-editor-form">
+                <input type="hidden" id="edit-product-id">
+                
+                <div class="admin-form-grid">
+                    <div class="admin-form-full">
+                        <label class="glass-label" for="prod-name">Product Title</label>
+                        <input type="text" id="prod-name" class="glass-input" placeholder="e.g. Aura Sound Max" required>
+                    </div>
+                    
+                    <div>
+                        <label class="glass-label" for="prod-category">Category</label>
+                        <input type="text" id="prod-category" class="glass-input" placeholder="e.g. Audio" required>
+                    </div>
+                    
+                    <div>
+                        <label class="glass-label" for="prod-price">Price ($)</label>
+                        <input type="number" id="prod-price" class="glass-input" step="0.01" placeholder="299.99" required>
+                    </div>
+                    
+                    <div>
+                        <label class="glass-label" for="prod-stock">Initial Stock</label>
+                        <input type="number" id="prod-stock" class="glass-input" placeholder="10" required>
+                    </div>
+                    
+                    <div>
+                        <label class="glass-label" for="prod-image">Image URL</label>
+                        <input type="url" id="prod-image" class="glass-input" placeholder="https://unsplash.com/xxxx">
+                    </div>
+                    
+                    <div class="admin-form-full">
+                        <label class="glass-label" for="prod-desc">Description</label>
+                        <textarea id="prod-desc" class="glass-input" rows="4" placeholder="Describe gadget features..." style="resize: none;" required></textarea>
+                    </div>
+                </div>
+
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-modal">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Global Footer Section -->
+    <footer class="footer">
+        <div class="container footer-bottom" style="border-top: none; padding-top: 0;">
+            <span>&copy; 2026 TechNest Inc. All rights reserved. Created for premium gadgets enthusiasts.</span>
+        </div>
+    </footer>
+
+    <!-- Supabase CDN Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Coordinator Script Modules -->
+    <script type="module" src="js/main.js"></script>
+    
+    <!-- Page Specific Script Modules -->
+    <script type="module">
+        import { getCurrentUser, checkIsAdmin } from './js/auth.js';
+        import { getProducts } from './js/products.js';
+        import { createProduct, updateProduct, deleteProduct, getAllOrders, updateOrderStatus, getAdminStats } from './js/admin.js';
+        import { showToast } from './js/main.js';
+        import { isConfigured } from './js/supabase.js';
+
+        let productsList = [];
+        let ordersList = [];
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!isConfigured) return;
+
+            // 1. Authenticate user role checks
+            const user = await getCurrentUser();
+            const isAdmin = checkIsAdmin(user);
+
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (!isAdmin) {
+                renderAccessDenied();
+                return;
+            }
+
+            // User is authorized admin, display Command Center workspace
+            document.getElementById('admin-global-loader').style.display = 'none';
+            document.getElementById('admin-active-desk').style.display = 'block';
+
+            // 2. Initialize tabs toggling
+            initTabsNavigation();
+
+            // 3. Initialize Modals binds
+            initModalControls();
+
+            // 4. Load full analytics stats & grids
+            await syncDashboardData();
+        });
+
+        function initTabsNavigation() {
+            const tabProd = document.getElementById('tab-btn-products');
+            const tabOrder = document.getElementById('tab-btn-orders');
+            const panelProd = document.getElementById('panel-products');
+            const panelOrder = document.getElementById('panel-orders');
+
+            tabProd.addEventListener('click', () => {
+                tabProd.classList.add('active');
+                tabOrder.classList.remove('active');
+                panelProd.classList.add('active');
+                panelOrder.classList.remove('active');
+            });
+
+            tabOrder.addEventListener('click', () => {
+                tabOrder.classList.add('active');
+                tabProd.classList.remove('active');
+                panelOrder.classList.add('active');
+                panelProd.classList.remove('active');
+            });
+        }
+
+        function initModalControls() {
+            const overlay = document.getElementById('product-modal-overlay');
+            const addBtn = document.getElementById('btn-open-add-modal');
+            const closeBtn = document.getElementById('btn-close-modal');
+            const cancelBtn = document.getElementById('btn-cancel-modal');
+            const form = document.getElementById('product-editor-form');
+
+            const openModal = (title = "Add New Product") => {
+                document.getElementById('modal-title-label').textContent = title;
+                overlay.classList.add('show');
+            };
+
+            const closeModal = () => {
+                overlay.classList.remove('show');
+                form.reset();
+                document.getElementById('edit-product-id').value = '';
+            };
+
+            addBtn.addEventListener('click', () => openModal("Add New Product"));
+            closeBtn.addEventListener('click', closeModal);
+            cancelBtn.addEventListener('click', closeModal);
+
+            // Bind Form Submit
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const id = document.getElementById('edit-product-id').value;
+                const name = document.getElementById('prod-name').value;
+                const category = document.getElementById('prod-category').value;
+                const price = document.getElementById('prod-price').value;
+                const stock = document.getElementById('prod-stock').value;
+                const image = document.getElementById('prod-image').value;
+                const desc = document.getElementById('prod-desc').value;
+
+                const saveBtn = document.getElementById('btn-save-modal');
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Saving...`;
+
+                try {
+                    if (id) {
+                        // Update CRUD action
+                        await updateProduct(id, { name, description: desc, price, category, imageUrl: image, stockQuantity: stock });
+                        showToast(`"${name}" updated successfully!`);
+                    } else {
+                        // Create CRUD action
+                        await createProduct({ name, description: desc, price, category, imageUrl: image, stockQuantity: stock });
+                        showToast(`"${name}" created successfully!`);
+                    }
+
+                    closeModal();
+                    await syncDashboardData();
+
+                } catch (err) {
+                    showToast(err.message, true);
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = `Save Product`;
+                }
+            });
+        }
+
+        async function syncDashboardData() {
+            // Load stats first
+            const stats = await getAdminStats();
+            document.getElementById('stat-revenue').textContent = `$${stats.totalRevenue.toFixed(2)}`;
+            document.getElementById('stat-orders').textContent = stats.orderCount;
+            document.getElementById('stat-products').textContent = stats.productCount;
+            document.getElementById('stat-lowstock').textContent = stats.lowStockCount;
+
+            const lowStockCard = document.getElementById('stat-card-lowstock');
+            const lowStockIcon = document.getElementById('stat-icon-lowstock');
+            if (stats.lowStockCount > 0) {
+                lowStockCard.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+                lowStockIcon.style.color = '#EF4444';
+            } else {
+                lowStockCard.style.borderColor = 'var(--card-border)';
+                lowStockIcon.style.color = 'var(--primary)';
+            }
+
+            // Sync grids lists
+            await syncProductsGrid();
+            await syncOrdersGrid();
+        }
+
+        async function syncProductsGrid() {
+            const tbody = document.getElementById('admin-products-tbody');
+            if (!tbody) return;
+
+            productsList = await getProducts();
+            
+            if (productsList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 32px;">No products in catalog. Click "Add Product" to seed items.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = productsList.map(p => {
+                return `
+                    <tr id="admin-prod-row-${p.id}">
+                        <td>
+                            <div class="admin-prod-thumb">
+                                <img src="${p.image_url}" alt="${p.name}">
+                            </div>
+                        </td>
+                        <td style="font-weight: 700;">${p.name}</td>
+                        <td><span class="badge badge-purple">${p.category}</span></td>
+                        <td>$${p.price.toFixed(2)}</td>
+                        <td style="color: ${p.stock_quantity <= 5 ? '#EF4444' : 'inherit'}; font-weight: 700;">${p.stock_quantity} units</td>
+                        <td>
+                            <div class="admin-actions-cell">
+                                <button class="admin-action-icon-btn edit btn-admin-edit" data-id="${p.id}" aria-label="Edit product"><i class="fas fa-pencil-alt"></i></button>
+                                <button class="admin-action-icon-btn delete btn-admin-delete" data-id="${p.id}" aria-label="Delete product"><i class="far fa-trash-alt"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            bindProductRowActions();
+        }
+
+        function bindProductRowActions() {
+            // Edit actions
+            document.querySelectorAll('.btn-admin-edit').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-id');
+                    const p = productsList.find(item => item.id === id);
+                    if (!p) return;
+
+                    // Fill modal inputs
+                    document.getElementById('edit-product-id').value = p.id;
+                    document.getElementById('prod-name').value = p.name;
+                    document.getElementById('prod-category').value = p.category;
+                    document.getElementById('prod-price').value = p.price;
+                    document.getElementById('prod-stock').value = p.stock_quantity;
+                    document.getElementById('prod-image').value = p.image_url;
+                    document.getElementById('prod-desc').value = p.description;
+
+                    // Open Modal
+                    document.getElementById('modal-title-label').textContent = "Edit Product Details";
+                    document.getElementById('product-modal-overlay').classList.add('show');
+                });
+            });
+
+            // Delete actions
+            document.querySelectorAll('.btn-admin-delete').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.getAttribute('data-id');
+                    const p = productsList.find(item => item.id === id);
+                    if (!p) return;
+
+                    if (confirm(`Are you sure you want to delete "${p.name}" from the TechNest catalog?`)) {
+                        btn.disabled = true;
+                        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i>`;
+                        try {
+                            await deleteProduct(id);
+                            showToast("Product deleted successfully");
+                            await syncDashboardData();
+                        } catch (error) {
+                            showToast(error.message, true);
+                            btn.disabled = false;
+                            btn.innerHTML = `<i class="far fa-trash-alt"></i>`;
+                        }
+                    }
+                });
+            });
+        }
+
+        async function syncOrdersGrid() {
+            const tbody = document.getElementById('admin-orders-tbody');
+            if (!tbody) return;
+
+            ordersList = await getAllOrders();
+
+            if (ordersList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 32px;">No customer purchases recorded yet.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = ordersList.map(o => {
+                const orderDate = new Date(o.created_at).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+
+                const shortId = o.id.slice(0, 8).toUpperCase();
+                
+                // Map line items text
+                const itemsCount = o.order_items.reduce((acc, item) => acc + item.quantity, 0);
+
+                return `
+                    <tr>
+                        <td style="font-family: monospace; font-weight: 700; font-size: 13px;">#${shortId}</td>
+                        <td>${orderDate}</td>
+                        <td>
+                            <div style="font-size: 13px; font-weight: 600; max-width: 320px; word-wrap: break-word;">${o.shipping_address}</div>
+                            <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;"><i class="fas fa-phone"></i> ${o.contact_phone || 'None'}</div>
+                        </td>
+                        <td style="font-weight: 700; color: var(--primary);">$${o.total_price.toFixed(2)} (${itemsCount} items)</td>
+                        <td>
+                            <select class="admin-status-select select-status-update" data-id="${o.id}">
+                                <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>Pending</option>
+                                <option value="processing" ${o.status === 'processing' ? 'selected' : ''}>Processing</option>
+                                <option value="shipped" ${o.status === 'shipped' ? 'selected' : ''}>Shipped</option>
+                                <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                                <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            bindOrdersRowActions();
+        }
+
+        function bindOrdersRowActions() {
+            document.querySelectorAll('.select-status-update').forEach(select => {
+                select.addEventListener('change', async () => {
+                    const id = select.getAttribute('data-id');
+                    const status = select.value;
+                    
+                    select.disabled = true;
+                    try {
+                        await updateOrderStatus(id, status);
+                        showToast(`Order #${id.slice(0, 8).toUpperCase()} updated to "${status}"`);
+                        await syncDashboardData();
+                    } catch (error) {
+                        showToast(error.message, true);
+                    } finally {
+                        select.disabled = false;
+                    }
+                });
+            });
+        }
+
+        function renderAccessDenied() {
+            const container = document.getElementById('admin-main-container');
+            if (!container) return;
+            
+            document.getElementById('admin-global-loader').style.display = 'none';
+
+            container.innerHTML = `
+                <div class="empty-cart glass-card" style="padding: 64px 32px; margin: 40px auto; max-width: 500px; border-color: rgba(239, 68, 68, 0.3);">
+                    <i class="fas fa-shield-alt empty-cart-icon" style="color: #EF4444;"></i>
+                    <h2 class="empty-cart-title" style="color: #EF4444;">Access Denied</h2>
+                    <p class="empty-cart-desc">This command center is locked. You must be authenticated as an administrator to access these catalog CRUD actions and customer order records.</p>
+                    <div style="display: flex; gap: 16px; justify-content: center; margin-top: 16px;">
+                        <a href="index.html" class="btn btn-secondary"><i class="fas fa-home"></i> Back Home</a>
+                        <a href="login.html" class="btn btn-primary">Sign In as Admin</a>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

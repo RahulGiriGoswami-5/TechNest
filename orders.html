@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNest | Order History</title>
+    
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Design Tokens and Style Modules -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+    <!-- Floating Navigation Bar -->
+    <div class="nav-wrapper" style="margin-top: 16px;">
+        <nav class="navbar" id="navbar-anchor">
+            <a href="index.html" class="logo" id="nav-logo">
+                <div class="logo-icon">TN</div>
+                <span>TechNest</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link">Shop</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+                <li><a href="profile.html" class="nav-link active">Profile</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="cart.html" class="nav-btn" aria-label="View Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-badge" style="display: none;">0</span>
+                </a>
+                <div id="auth-pill-container">
+                    <!-- Loaded dynamically via js/main.js -->
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Order History Layout Container -->
+    <main class="profile-page container" id="orders-main-container">
+        <div style="text-align: center; padding: 100px 0; color: var(--text-muted);" id="orders-loader">
+            <i class="fas fa-spinner fa-spin" style="font-size: 32px; color: var(--primary); margin-bottom: 16px;"></i>
+            <p style="font-weight: 600;">Retrieving purchase records...</p>
+        </div>
+
+        <div class="profile-layout" id="orders-layout" style="display: none;">
+            <!-- Left Sidebar -->
+            <aside class="profile-sidebar-card glass-card">
+                <div class="profile-avatar-large" id="sidebar-avatar">U</div>
+                <h2 class="profile-name" id="sidebar-name">User Name</h2>
+                <p class="profile-email" id="sidebar-email">user@example.com</p>
+                
+                <div class="profile-nav-list">
+                    <a href="profile.html" class="profile-nav-item"><i class="fas fa-user-cog" style="margin-right: 8px;"></i> Account Settings</a>
+                    <a href="orders.html" class="profile-nav-item active"><i class="fas fa-history" style="margin-right: 8px;"></i> Order History</a>
+                    <button class="profile-nav-item" id="btn-logout" style="width: 100%; border: none; background: none; font-family: inherit; font-size: inherit; text-align: left; cursor: pointer; color: #EF4444;"><i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i> Log Out</button>
+                </div>
+            </aside>
+
+            <!-- Main Content Area: List of orders -->
+            <section class="profile-content-card glass-card">
+                <h2 class="profile-section-title">Order History</h2>
+                
+                <div class="orders-history-list" id="orders-history-list">
+                    <!-- Orders dynamically loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Global Footer Section -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">TN</div>
+                    <span style="color: white !important;">TechNest</span>
+                </a>
+                <p>TechNest is a premium e-commerce platform offering the world's most high-performance, minimalist tech gadgets and accessories.</p>
+            </div>
+            <div>
+                <h3 class="footer-heading">Shop</h3>
+                <ul class="footer-links">
+                    <li><a href="shop.html" class="footer-link">All Products</a></li>
+                    <li><a href="shop.html?category=Audio" class="footer-link">Audio</a></li>
+                    <li><a href="shop.html?category=Smartwatches" class="footer-link">Smartwatches</a></li>
+                    <li><a href="shop.html?category=Laptops" class="footer-link">Laptops</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-heading">Support</h3>
+                <ul class="footer-links">
+                    <li><a href="profile.html" class="footer-link">User Account</a></li>
+                    <li><a href="cart.html" class="footer-link">Shopping Cart</a></li>
+                    <li><a href="#" class="footer-link">Warranty Registry</a></li>
+                    <li><a href="#" class="footer-link">Terms & Services</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-heading">Nest Headquarters</h3>
+                <div class="footer-contact">
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>100 Cyber Ave, Silicon Valley, CA</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+1 (800) TECH-NEST</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@technest.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container footer-bottom">
+            <span>&copy; 2026 TechNest Inc. All rights reserved. Created for premium gadgets enthusiasts.</span>
+        </div>
+    </footer>
+
+    <!-- Supabase CDN Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Coordinator Script Modules -->
+    <script type="module" src="js/main.js"></script>
+    
+    <!-- Page Specific Script Modules -->
+    <script type="module">
+        import { getOrderHistory } from './js/orders.js';
+        import { getCurrentUser } from './js/auth.js';
+        import { isConfigured } from './js/supabase.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!isConfigured) return;
+
+            const user = await getCurrentUser();
+            if (!user) {
+                renderAuthNotice();
+                return;
+            }
+
+            // Sync user headers
+            const fullName = user.user_metadata?.full_name || 'User';
+            const initial = fullName.charAt(0).toUpperCase();
+
+            document.getElementById('sidebar-avatar').textContent = initial;
+            document.getElementById('sidebar-name').textContent = fullName;
+            document.getElementById('sidebar-email').textContent = user.email;
+
+            // Load history list
+            await loadOrderHistory();
+        });
+
+        async function loadOrderHistory() {
+            const listWrapper = document.getElementById('orders-history-list');
+            const loader = document.getElementById('orders-loader');
+            const layout = document.getElementById('orders-layout');
+
+            try {
+                const orders = await getOrderHistory();
+
+                if (loader) loader.style.display = 'none';
+                layout.style.display = 'grid';
+
+                if (orders.length === 0) {
+                    listWrapper.innerHTML = `
+                        <div style="text-align: center; padding: 40px 12px; color: var(--text-muted);">
+                            <i class="fas fa-box-open" style="font-size: 36px; margin-bottom: 12px; opacity: 0.5;"></i>
+                            <h3 style="font-family: 'Outfit'; font-size: 18px; color: var(--text-dark); margin-bottom: 8px;">No Orders Placed</h3>
+                            <p style="font-size: 14px;">Your order log is currently blank. Visit the shop and checkout premium gear to get started.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                listWrapper.innerHTML = orders.map(order => {
+                    const orderDate = new Date(order.created_at).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                    
+                    const orderTime = new Date(order.created_at).toLocaleTimeString('en-US', {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+
+                    const shortId = order.id.slice(0, 8).toUpperCase();
+
+                    // Map status styles
+                    let statusClass = 'pending';
+                    if (order.status === 'processing') statusClass = 'processing';
+                    if (order.status === 'shipped') statusClass = 'shipped';
+                    if (order.status === 'delivered') statusClass = 'delivered';
+                    if (order.status === 'cancelled') statusClass = 'cancelled';
+
+                    // Map order items lines
+                    const itemsLines = order.order_items.map(item => `
+                        <div class="order-item-summary-line">
+                            <span>${item.product_name} <span class="order-item-qty">x ${item.quantity}</span></span>
+                            <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                        </div>
+                    `).join('');
+
+                    return `
+                        <div class="order-history-card">
+                            <div class="order-history-header">
+                                <div class="order-meta">
+                                    <span>Order ID: <strong>#${shortId}</strong></span>
+                                    <span>Date: <strong>${orderDate} at ${orderTime}</strong></span>
+                                </div>
+                                <span class="status-pill ${statusClass}">${order.status}</span>
+                            </div>
+                            
+                            <div class="order-items-summary" style="margin-bottom: 16px;">
+                                ${itemsLines}
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(139, 92, 246, 0.05); padding-top: 12px;">
+                                <span style="font-size: 13px; color: var(--text-muted);">Paid via: <strong>${order.payment_method === 'credit_card' ? 'Credit Card' : 'Cash on Delivery'}</strong></span>
+                                <span class="order-total-price">Total: $${order.total_price.toFixed(2)}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (err) {
+                console.error("Failed loading order history:", err);
+                listWrapper.innerHTML = `<p style="color: #EF4444; font-weight: 600; text-align: center;">Failed loading order logs. Check connectivity parameters.</p>`;
+            }
+        }
+
+        function renderAuthNotice() {
+            const container = document.getElementById('orders-main-container');
+            if (!container) return;
+            
+            document.getElementById('orders-loader').style.display = 'none';
+
+            container.innerHTML = `
+                <div class="empty-cart glass-card" style="padding: 64px 32px; margin: 40px auto; max-width: 500px;">
+                    <i class="fas fa-user-lock empty-cart-icon"></i>
+                    <h2 class="empty-cart-title">Authentication Required</h2>
+                    <p class="empty-cart-desc">Please log in to your account to review settings, addresses, and track order histories.</p>
+                    <div style="display: flex; gap: 16px; justify-content: center; margin-top: 16px;">
+                        <a href="login.html" class="btn btn-primary">Sign In</a>
+                        <a href="signup.html" class="btn btn-secondary">Create Account</a>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+/* Product Details Layout */
+.product-detail-page {
+    padding: 40px 0 80px 0;
+}
+
+.product-detail-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 64px;
+    margin-bottom: 80px;
+}
+
+/* Image Showcase */
+.product-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.product-main-image-wrapper {
+    height: 480px;
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.product-main-image-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, rgba(139, 92, 246, 0) 70%);
+    pointer-events: none;
+}
+
+.product-main-image {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform var(--transition-normal);
+}
+
+.product-main-image:hover {
+    transform: scale(1.05);
+}
+
+/* Details Panel */
+.product-info-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.product-category-badge {
+    align-self: flex-start;
+    margin-bottom: 16px;
+}
+
+.product-detail-name {
+    font-family: var(--font-heading);
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.rating-stars {
+    color: #FBBF24;
+}
+
+.product-detail-price {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 24px;
+}
+
+.product-detail-desc {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+/* Stock Indicator */
+.product-stock-status {
+    margin-bottom: 32px;
+}
+
+.stock-status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.stock-status-bar {
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: rgba(139, 92, 246, 0.1);
+    overflow: hidden;
+    width: 100%;
+}
+
+.stock-status-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: var(--radius-full);
+    transition: width var(--transition-normal);
+}
+
+/* Purchase Actions */
+.purchase-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 40px;
+    border-top: 1px solid rgba(139, 92, 246, 0.1);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+    padding: 32px 0;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: var(--radius-full);
+    padding: 4px;
+    height: 48px;
+}
+
+.quantity-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    transition: all var(--transition-fast);
+}
+
+.quantity-btn:hover {
+    background: rgba(139, 92, 246, 0.1);
+    color: var(--primary);
+}
+
+.quantity-value {
+    width: 48px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-dark);
+}
+
+.purchase-actions .btn {
+    flex-grow: 1;
+    height: 48px;
+}
+
+/* Specifications Block */
+.spec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.spec-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.05);
+}
+
+.spec-name {
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.spec-value {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* Responsive adjust */
+@media (max-width: 991px) {
+    .product-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .product-main-image-wrapper {
+        height: 360px;
+    }
+}
